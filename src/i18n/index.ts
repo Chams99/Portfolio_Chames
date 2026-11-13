@@ -526,8 +526,23 @@ export function getLocaleFromUrl(url: URL): Locale {
 }
 
 export function localizedPath(path: string, locale: Locale): string {
-  if (locale === "en") return path;
-  return `/fr${path === "/" ? "" : path}`;
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+
+  const suffixIndex = [path.indexOf("?"), path.indexOf("#")]
+    .filter((index) => index >= 0)
+    .reduce((earliest, index) => Math.min(earliest, index), path.length);
+  const pathname = path.slice(0, suffixIndex);
+  const suffix = path.slice(suffixIndex);
+  if (pathname === "/api" || pathname.startsWith("/api/")) return path;
+
+  const localized = locale === "fr"
+    ? `/fr${pathname === "/" ? "" : pathname}`
+    : pathname;
+  const normalized = localized !== "/" && !localized.endsWith("/") && !/\/[^/]+\.[^/]+$/.test(localized)
+    ? `${localized}/`
+    : localized;
+
+  return `${normalized}${suffix}`;
 }
 
 type ProjectCopyOverrides = {

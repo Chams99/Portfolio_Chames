@@ -1,6 +1,6 @@
 ---
 import { siteConfig } from "@/data/site";
-import { t } from "@/i18n/index";
+import { localizedPath, t, type Locale } from "@/i18n/index";
 
 interface Props {
   pathname: string;
@@ -13,6 +13,8 @@ const altLocale = locale === "fr" ? "en" : "fr";
 const altLabel = locale === "fr" ? "EN" : "FR";
 
 const navLabels = [i.nav.home, i.nav.stack, i.nav.projects, i.nav.experiences, i.nav.contact];
+const currentLocale: Locale = locale === "fr" ? "fr" : "en";
+const altLanguageLocale: Locale = currentLocale === "fr" ? "en" : "fr";
 const scrollNavItems = [
   { href: "#top", label: navLabels[0] },
   { href: "#projects", label: navLabels[2] },
@@ -21,17 +23,8 @@ const scrollNavItems = [
   { href: "#contact", label: navLabels[4] },
 ];
 
-function localizedHref(href: string) {
-  if (locale === "en") return href;
-  return `/fr${href === "/" ? "" : href}`;
-}
-
-function switchLocalePath() {
-  if (locale === "en") {
-    return `/fr${pathname === "/" ? "" : pathname}`;
-  }
-  return pathname.replace(/^\/fr/, "") || "/";
-}
+const localizedHref = (href: string) => localizedPath(href, currentLocale);
+const switchLocalePath = () => localizedPath(pathname, altLanguageLocale);
 
 function resolveNavHref(href: string) {
   if (!href.startsWith("#")) return localizedHref(href);

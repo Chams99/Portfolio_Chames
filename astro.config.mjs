@@ -19,7 +19,7 @@ export default defineConfig({
   },
   redirects: {
     "/about": "/",
-    "/fr/a-propos": "/fr",
+    "/fr/a-propos": "/fr/",
   },
   server: {
     host: true,
