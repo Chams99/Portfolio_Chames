@@ -12,10 +12,10 @@ const { locale } = Astro.props;
 const i = t(locale);
 const isFr = locale === "fr";
 
-const title = isFr ? "Contact" : "Contact";
+const title = "Contact";
 const description = isFr
-  ? "Contactez Chames Eddine Dhibi pour des produits logiciels, des applications d'IA et des systèmes backend."
-  : "Contact Chames Eddine Dhibi for software products, AI applications, and backend-powered systems.";
+  ? "Contactez Chames Eddine Dhibi au sujet de produits logiciels, d'applications d'IA ou de systèmes web et mobiles."
+  : "Contact Chames Eddine Dhibi about software products, AI applications, and web or mobile development.";
 ---
 
 <BaseLayout title={title} description={description} locale={locale}>

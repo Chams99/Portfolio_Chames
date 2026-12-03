@@ -31,6 +31,12 @@ const pageTitle = title
     : `${title} | ${siteConfig.name}`
   : siteConfig.title;
 const htmlLang = locale === "fr" ? "fr" : "en";
+const localizedIdentityDescription = htmlLang === "fr"
+  ? "Ingénieur logiciel et développeur full-stack freelance en Tunisie, Chames Eddine Dhibi conçoit des produits web et mobiles."
+  : "Chames Eddine Dhibi is a software engineer and freelance full-stack developer in Tunisia, building web and mobile products.";
+const localizedJobTitle = htmlLang === "fr"
+  ? "Ingénieur logiciel et développeur full-stack freelance"
+  : "Software Engineer & Freelance Full-Stack Developer";
 const openGraphLocale = locale === "fr" ? "fr_FR" : siteConfig.locale;
 const portraitImageUrl = getCanonicalUrl(siteConfig.portraitImage);
 const normalizedPathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
@@ -82,7 +88,7 @@ const frenchPath = `/fr${englishPath === "/" ? "" : englishPath}`;
             url: siteConfig.siteUrl,
             name: siteConfig.name,
             alternateName: ["Chames", "chames.tn"],
-            description: siteConfig.description,
+            description: localizedIdentityDescription,
             publisher: { "@id": `${siteConfig.siteUrl}/#person` },
           },
           {
@@ -91,8 +97,8 @@ const frenchPath = `/fr${englishPath === "/" ? "" : englishPath}`;
             name: siteConfig.name,
             alternateName: ["Chames", "Chames Dhibi", "Chames Eddine", "Chams Dhibi", "Chams Eddine Dhibi", "Chams Eddine"],
             image: portraitImageUrl,
-            jobTitle: "Software Engineer & Full-Stack Developer",
-            description: siteConfig.description,
+            jobTitle: localizedJobTitle,
+            description: localizedIdentityDescription,
             email: `mailto:${siteConfig.email}`,
             telephone: siteConfig.phone,
             url: siteConfig.siteUrl,

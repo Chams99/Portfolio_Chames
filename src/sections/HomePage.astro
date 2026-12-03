@@ -17,10 +17,12 @@ const i = t(locale);
 const home = i.home;
 const isFr = locale === "fr";
 
-const pageTitle = isFr ? "Chames Eddine Dhibi | Développeur full-stack freelance" : undefined;
+const pageTitle = isFr
+  ? "Chames Eddine Dhibi | Développeur full-stack freelance"
+  : "Freelance Full-Stack Developer in Tunisia";
 const pageDescription = isFr
   ? "Chames Eddine Dhibi est ingénieur logiciel et développeur full-stack freelance en Tunisie. Il conçoit des produits web et mobiles."
-  : undefined;
+  : "Chames Eddine Dhibi is a software engineer and freelance full-stack developer in Tunisia, building web and mobile products.";
 
 const sortProjectsByYear = (items: typeof projects) =>
   [...items].sort((a, b) => Number(a.year) - Number(b.year));
