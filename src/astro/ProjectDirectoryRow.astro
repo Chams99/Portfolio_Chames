@@ -7,12 +7,12 @@ import { getProjectCopy, type Locale } from "@/i18n/index";
 interface Props {
   project: Project;
   locale: Locale;
-  index: number;
+  priority?: boolean;
   featured?: boolean;
   openLabel: string;
 }
 
-const { project, locale, index, featured = false, openLabel } = Astro.props;
+const { project, locale, priority = false, featured = false, openLabel } = Astro.props;
 const copy = getProjectCopy(locale, project);
 const media = getProjectImages(project.slug);
 const previewImage = media?.card ?? project.heroImage;
@@ -27,10 +27,7 @@ const isUrlx = project.slug === "urlx";
   target={isExternal ? "_blank" : undefined}
   rel={isExternal ? "noreferrer" : undefined}
   class:list={["work-directory-row group", featured && "work-directory-row-featured"]}
-  data-reveal
 >
-  <span class="work-directory-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-
   <div class="work-directory-preview">
     <ResponsiveImage
       src={previewImage}
@@ -38,8 +35,8 @@ const isUrlx = project.slug === "urlx";
         ? (locale === "fr" ? "Interface URLX présentant ses outils d’URL" : "URLX interface showing its URL tools")
         : copy.alt}
       class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-      loading={featured && index === 0 ? "eager" : "lazy"}
-      fetchpriority={featured && index === 0 ? "high" : "auto"}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
       sizes="(min-width: 900px) 22rem, 100vw"
       srcset={srcset}
       width={isUrlx ? 1905 : undefined}
@@ -63,6 +60,5 @@ const isUrlx = project.slug === "urlx";
 
   <span class="work-directory-action">
     <span>{openLabel}</span>
-    <span aria-hidden="true">↗</span>
   </span>
 </a>

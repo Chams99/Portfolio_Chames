@@ -1,6 +1,5 @@
 ---
 import { contactChannels, siteConfig } from "@/data/site";
-import SectionMarker from "@/astro/SectionMarker.astro";
 import { t, getLocaleFromUrl, localizedPath } from "@/i18n/index";
 
 interface Props {
@@ -21,7 +20,6 @@ const emailChannel = contactChannels.find((item) => item.label === "Email");
       </div>
 
       <div class="footer-close-copy">
-        <SectionMarker icon="contact" label={i.footer.closingNote} />
         <h2 class="footer-close-title">{i.footer.closingTitle}</h2>
         <p class="footer-close-body">{i.footer.closingBody}</p>
       </div>
@@ -31,7 +29,6 @@ const emailChannel = contactChannels.find((item) => item.label === "Email");
         <p>{i.footer.contactCta}</p>
         <a class="footer-email-link" href={emailChannel.href}>
           <span>{emailChannel.value}</span>
-          <span aria-hidden="true">↗</span>
         </a>
       </div>
     ) : null}

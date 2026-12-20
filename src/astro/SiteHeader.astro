@@ -34,7 +34,7 @@ function resolveNavHref(href: string) {
 
 <div class="site-header-shell sticky top-0 z-40">
   <header class="page-shell">
-    <nav class="site-header-nav flex items-center justify-between gap-4 py-5" aria-label="Main navigation">
+    <nav class="site-header-nav flex items-center justify-between gap-4 py-5" aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
       <a href={localizedHref("/")} class="group flex items-center gap-3">
         <span class="brand-mark" aria-hidden="true">CD</span>
         <span>
@@ -46,7 +46,7 @@ function resolveNavHref(href: string) {
         </span>
       </a>
 
-      <div class="header-nav-desktop relative hidden items-center lg:flex" id="desktop-nav">
+      <div class="header-nav-desktop relative items-center" id="desktop-nav">
         <div class="header-nav-links relative flex items-center">
           {
             scrollNavItems.map((item) => {
@@ -65,7 +65,7 @@ function resolveNavHref(href: string) {
           }
           <span
             id="nav-indicator"
-            class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[color:var(--accent)] opacity-0 transition-all duration-300 ease-out"
+            class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[color:var(--accent)] opacity-0"
             aria-hidden="true"
           />
         </div>
@@ -79,39 +79,37 @@ function resolveNavHref(href: string) {
       </div>
 
       <!-- Mobile hamburger -->
-      <div class="flex items-center gap-3 lg:hidden">
+      <div class="header-nav-mobile items-center gap-3">
         <a href={switchLocalePath()} class="lang-switch">{altLabel}</a>
-        <button
-          type="button"
-          class="hamburger inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] p-2 text-white/62"
-          aria-label={i.header.menuLabel}
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-          id="mobile-menu-btn"
-        >
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
+        <details class="mobile-menu-disclosure">
+          <summary
+            class="hamburger inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] p-2 text-white/62"
+            aria-label={i.header.menuLabel}
+            id="mobile-menu-btn"
+          >
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </summary>
+          <div class="mobile-menu" id="mobile-menu">
+            <div class="flex flex-col gap-3 pb-6">
+              {
+                scrollNavItems.map((item) => {
+                  const href = resolveNavHref(item.href);
+                  return (
+                    <a
+                      href={href}
+                      class="text-sm text-white/62 hover:text-white"
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </details>
       </div>
     </nav>
-
-    <div class="mobile-menu lg:hidden" id="mobile-menu" hidden aria-hidden="true" inert>
-      <div class="flex flex-col gap-3 pb-6">
-        {
-          scrollNavItems.map((item) => {
-            const href = resolveNavHref(item.href);
-            return (
-              <a
-                href={href}
-                class="text-sm text-white/62 hover:text-white"
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-      </div>
-    </div>
   </header>
 </div>

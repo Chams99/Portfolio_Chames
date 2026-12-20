@@ -1,7 +1,6 @@
 ---
 import ProjectDirectoryRow from "@/astro/ProjectDirectoryRow.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import SectionMarker from "@/astro/SectionMarker.astro";
 import { projects } from "@/data/site";
 import { localizedPath, t, type Locale } from "@/i18n/index";
 
@@ -44,36 +43,33 @@ const archiveGroups = [
 <BaseLayout title={title} description={description} locale={locale} showHeader={false}>
   <main class="work-page">
     <section class="work-page-hero page-shell" aria-labelledby="work-page-title">
-      <SectionMarker icon="projects" label={i.work.eyebrow} reveal />
-      <h1 id="work-page-title" class="work-page-title" data-reveal>
+      <h1 id="work-page-title" class="work-page-title">
         {i.work.h1Start} {i.work.h1Outline}
       </h1>
-      <p class="work-page-lede" data-reveal>{i.work.body}</p>
-      <div class="work-page-meta" data-reveal>
+      <p class="work-page-lede">{i.work.body}</p>
+      <div class="work-page-meta">
         <span>{visibleProjects.length} {i.work.projectsLabel}</span>
       </div>
-      <a class="work-page-back" href={localizedPath("/", locale)} data-reveal>
-        <span aria-hidden="true">←</span>
+      <a class="work-page-back" href={localizedPath("/", locale)}>
         {i.work.backToPortfolio}
       </a>
     </section>
 
     <section class="work-featured-section" aria-labelledby="work-featured-title">
       <div class="page-shell">
-        <div class="work-directory-intro" data-reveal>
+        <div class="work-directory-intro">
           <div>
-            <SectionMarker icon="projects" label={i.work.featuredEyebrow} />
             <h2 id="work-featured-title">{i.work.featuredTitle}</h2>
           </div>
           <p>{i.work.featuredBody}</p>
         </div>
 
-        <div class="work-directory-list" data-reveal-stagger>
+        <div class="work-directory-list">
           {featuredProjects.map((project, index) => (
             <ProjectDirectoryRow
               project={project}
               locale={locale}
-              index={index}
+              priority={index === 0}
               featured
               openLabel={i.work.openProject}
             />
@@ -84,27 +80,25 @@ const archiveGroups = [
 
     <section class="work-archive-section" aria-labelledby="work-archive-title">
       <div class="page-shell">
-        <div class="work-directory-intro" data-reveal>
+        <div class="work-directory-intro">
           <div>
-            <SectionMarker icon="archive" label={i.work.archiveEyebrow} />
             <h2 id="work-archive-title">{i.work.archiveTitle}</h2>
           </div>
           <p>{i.work.archiveBody}</p>
         </div>
 
         <div class="work-groups">
-          {archiveGroups.map((group, groupIndex) => (
+          {archiveGroups.map((group) => (
             <section class="work-group" aria-labelledby={`work-group-${group.key}`}>
               <div class="work-group-heading">
                 <div>
-                  <p class="work-group-index">{String(groupIndex + 1).padStart(2, "0")}</p>
                   <h3 id={`work-group-${group.key}`}>{i.work.groups[group.key]}</h3>
                 </div>
                 <span>{group.projects.length} {i.work.projectsLabel}</span>
               </div>
-              <div class="work-directory-list work-directory-list-archive" data-reveal-stagger>
-                {group.projects.map((project, index) => (
-                  <ProjectDirectoryRow project={project} locale={locale} index={index} openLabel={i.work.openProject} />
+              <div class="work-directory-list work-directory-list-archive">
+                {group.projects.map((project) => (
+                  <ProjectDirectoryRow project={project} locale={locale} openLabel={i.work.openProject} />
                 ))}
               </div>
             </section>

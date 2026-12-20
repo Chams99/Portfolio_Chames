@@ -42,20 +42,18 @@ export const translations = {
       projects: {
         sectionTitle: "My projects",
         intro: "Six products I designed and built from interface to delivery.",
-        selectedLabel: "I",
-        viewAll: "View all projects →",
-        openProject: "Visit project →",
-        archiveLabel: "I",
+        viewAll: "View all projects",
+        openProject: "Visit project",
       },
       stack: {
         sectionTitle: "My skills",
-        marker: "II",
         titleLine1: "My",
         titleLine2: "Skills",
         intro: "The tools I use to design, build, and ship reliable software.",
         categoryLabels: {
           languages: "Programming Languages",
           frontend: "Frontend Technologies",
+          mobileGames: "Mobile & Games",
           backend: "Backend Technologies",
           databases: "Databases",
           tools: "Dev Tools & Platforms",
@@ -88,12 +86,10 @@ export const translations = {
         ],
       },
       contact: {
-        marker: "V",
         titleLine1: "Get in",
         titleLine2: "Touch",
         body: "Ready to get started? Reach out through any of these channels.",
         profileAction: "View profile",
-        sectionTitle: "V",
         servicesTitle: "Services",
         socialTitle: "Stay connected",
         projectTitle: "Start a project",
@@ -130,32 +126,30 @@ export const translations = {
 
     // ── Experiences ──
     experiences: {
-      eyebrow: "III",
       h1Start: "Experience &",
       h1Outline: "education",
       h1End: "behind the work.",
       body: "A record of the work, education, and credentials behind the products.",
       experienceLabel: "Experience",
       educationLabel: "Education",
-      credentialsEyebrow: "IV",
       credentialsTitle: "A little more about me",
       credentialsBody: "The certifications, languages, interests, and working habits behind the work.",
       workItems: [
-        { period: "Mar 2026 - May 2026", title: "Final Year Project Intern (PFE) · Software Engineering", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Completed my final year project internship and developed a software solution as part of my graduation project." },
+        { period: "Mar 2026 - May 2026", title: "Final Year Project Intern (PFE), Software Engineering", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Completed my final year project internship and developed a software solution as part of my graduation project." },
         { period: "Jul 2025 - Present", title: "Full-Stack Developer (Freelance)", place: "Upwork", details: "Worked as a freelance full-stack developer for international clients, implementing frontend and backend solutions, APIs, and database integrations." },
         { period: "Jun 2025 - Aug 2025", title: "Software Development & Cybersecurity Intern", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Developed software solutions under the supervision of a Cybersecurity Engineer and gained practical exposure to secure software development practices." },
       ],
       educationItems: [
-        { period: "Sep 2023 - Jun 2026", title: "Licence in Computer Science · Software Engineering", place: "Faculté des Sciences de Gafsa, Tunisia", details: "Bachelor's degree focused on software development, databases, artificial intelligence, and web technologies. Final grade: 14/20." },
+        { period: "Sep 2023 - Jun 2026", title: "Licence in Computer Science, Software Engineering", place: "Faculté des Sciences de Gafsa, Tunisia", details: "Bachelor's degree focused on software development, databases, artificial intelligence, and web technologies. Final grade: 14/20." },
         { period: "September 2022 - June 2023", title: "Baccalaureate in Mathematics", place: "Houcine Bouzaiene High School of Gafsa (L.H.B.G)", details: "Completed in 2023." },
       ],
       credentials: [
-        { label: "IELTS Academic", value: "Band score 7.0 · September 2026" },
-        { label: "TOEFL iBT", value: "84/120 · 2025" },
-        { label: "Full Python Course", value: "GoMyCode · 2022" },
-        { label: "Achievement", value: "Upwork Rising Talent · 100% Job Success Score · 2026", badge: "Rising Talent", href: "https://www.upwork.com/freelancers/~01ec2dc27e0c617399" },
-        { label: "Languages", value: "Arabic · English · French · German" },
-        { label: "Activity", value: "Member · Bionic Brains Robotics Club · 2025-2026" },
+        { label: "IELTS Academic", value: "Band score 7.0, September 2026" },
+        { label: "TOEFL iBT", value: "84/120, 2025" },
+        { label: "Full Python Course", value: "GoMyCode, 2022" },
+        { label: "Achievement", badge: "Upwork Rising Talent", value: "100% Job Success Score, 2026", href: "https://www.upwork.com/freelancers/~01ec2dc27e0c617399" },
+        { label: "Languages", value: "Arabic, English, French and German" },
+        { label: "Activity", value: "Member, Bionic Brains Robotics Club, 2025-2026" },
       ],
     },
 
@@ -294,20 +288,18 @@ export const translations = {
       projects: {
         sectionTitle: "Mes projets",
         intro: "Six produits que j'ai conçus et développés, de l'interface à la livraison.",
-        selectedLabel: "I",
-        viewAll: "Voir tous les projets →",
-        openProject: "Visiter le projet →",
-        archiveLabel: "I",
+        viewAll: "Voir tous les projets",
+        openProject: "Visiter le projet",
       },
       stack: {
         sectionTitle: "Mes compétences",
-        marker: "II",
         titleLine1: "Mes",
         titleLine2: "compétences",
         intro: "Les outils que j'utilise pour concevoir, développer et livrer des logiciels fiables.",
         categoryLabels: {
           languages: "Langages de programmation",
           frontend: "Technologies frontend",
+          mobileGames: "Mobile et jeux",
           backend: "Technologies backend",
           databases: "Bases de données",
           tools: "Outils & plateformes",
@@ -340,12 +332,10 @@ export const translations = {
         ],
       },
       contact: {
-        marker: "V",
         titleLine1: "Me",
         titleLine2: "contacter",
         body: "Prêt à commencer ? Écrivez-moi par l’un de ces canaux.",
         profileAction: "Voir le profil",
-        sectionTitle: "V",
         servicesTitle: "Services",
         socialTitle: "Rester connecté",
         projectTitle: "Démarrer un projet",
@@ -382,32 +372,30 @@ export const translations = {
 
     // ── Experiences ──
     experiences: {
-      eyebrow: "III",
       h1Start: "Expérience &",
       h1Outline: "formation",
       h1End: "derrière le travail.",
       body: "Un aperçu du travail, de la formation et des qualifications qui soutiennent les produits livrés.",
       experienceLabel: "Expérience",
       educationLabel: "Formation",
-      credentialsEyebrow: "IV",
       credentialsTitle: "Un peu plus sur moi",
       credentialsBody: "Les certifications, les langues, les intérêts et les habitudes de travail derrière mes projets.",
       workItems: [
-        { period: "mars 2026 - mai 2026", title: "Stagiaire PFE · Génie logiciel", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Réalisation de mon stage de projet de fin d'études et développement d'une solution logicielle dans le cadre du projet de diplôme." },
+        { period: "mars 2026 - mai 2026", title: "Stagiaire PFE, génie logiciel", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Réalisation de mon stage de projet de fin d'études et développement d'une solution logicielle dans le cadre du projet de diplôme." },
         { period: "juil. 2025 - présent", title: "Développeur full-stack (freelance)", place: "Upwork", details: "Développement full-stack freelance pour des clients internationaux, avec implémentation de solutions frontend et backend, d'APIs et d'intégrations de bases de données." },
         { period: "juin 2025 - août 2025", title: "Stagiaire en développement logiciel & cybersécurité", place: "Compagnie des Phosphates de Gafsa (CPG)", details: "Développement de solutions logicielles sous la supervision d'un ingénieur cybersécurité et découverte pratique du développement logiciel sécurisé." },
       ],
       educationItems: [
-        { period: "sept. 2023 - juin 2026", title: "Licence en informatique · Génie logiciel", place: "Faculté des Sciences de Gafsa, Tunisie", details: "Formation axée sur le développement logiciel, les bases de données, l'intelligence artificielle et les technologies web. Note finale : 14/20." },
+        { period: "sept. 2023 - juin 2026", title: "Licence en informatique, génie logiciel", place: "Faculté des Sciences de Gafsa, Tunisie", details: "Formation axée sur le développement logiciel, les bases de données, l'intelligence artificielle et les technologies web. Note finale : 14/20." },
         { period: "septembre 2022 - juin 2023", title: "Baccalauréat en mathématiques", place: "Lycée Houcine Bouzaiene de Gafsa (L.H.B.G)", details: "Diplôme obtenu en 2023." },
       ],
       credentials: [
-        { label: "IELTS Academic", value: "Score 7,0 · septembre 2026" },
-        { label: "TOEFL iBT", value: "84/120 · 2025" },
-        { label: "Full Python Course", value: "GoMyCode · 2022" },
-        { label: "Réussite", value: "Upwork Rising Talent · Job Success Score de 100 % · 2026", badge: "Rising Talent", href: "https://www.upwork.com/freelancers/~01ec2dc27e0c617399" },
-        { label: "Langues", value: "Arabe · Anglais · Français · Allemand" },
-        { label: "Activité", value: "Membre · Bionic Brains Robotics Club · 2025-2026" },
+        { label: "IELTS Academic", value: "Score 7,0, septembre 2026" },
+        { label: "TOEFL iBT", value: "84/120, 2025" },
+        { label: "Full Python Course", value: "GoMyCode, 2022" },
+        { label: "Réussite", badge: "Upwork Rising Talent", value: "Job Success Score de 100 %, 2026", href: "https://www.upwork.com/freelancers/~01ec2dc27e0c617399" },
+        { label: "Langues", value: "Arabe, anglais, français et allemand" },
+        { label: "Activité", value: "Membre, Bionic Brains Robotics Club, 2025-2026" },
       ],
     },
 
@@ -632,7 +620,7 @@ export function getProjectCopy(
     contribution:
       overrides?.contribution ??
       englishProjectContributions[project.slug] ??
-      roles.slice(0, 2).join(" · "),
+      roles.slice(0, 2).join(", "),
     alt: locale === "fr" ? `Aperçu du projet ${project.title}` : `Preview of ${project.title}`,
   };
 }

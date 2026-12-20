@@ -2,7 +2,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ResponsiveImage from "@/astro/ResponsiveImage.astro";
 import RisingTalentBadge from "@/astro/RisingTalentBadge.astro";
-import SectionMarker from "@/astro/SectionMarker.astro";
 import { portraitImage, projectImages } from "@/data/generatedImages";
 import { skillCategories } from "@/data/skills";
 import { contactChannels, isExternalHref, projects, siteConfig } from "@/data/site";
@@ -76,42 +75,20 @@ const getContactLabel = (label: string) => {
 
 const sectionLink = (path: string) => localizedPath(path, locale);
 
-const indexItems = [
-  { href: "#projects", number: "01", label: i.nav.projects },
-  { href: "#stack", number: "02", label: i.nav.stack },
-  { href: "#experiences", number: "03", label: i.nav.experiences },
-  { href: "#contact", number: "04", label: i.nav.contact },
-];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} locale={locale}>
   <main id="top" class="home-page">
-    <nav class="home-index-rail" aria-label={isFr ? "Index de la page" : "Page index"}>
-      <p class="home-index-signature">CD / {new Date().getFullYear()}</p>
-      <ol>
-        {indexItems.map((item) => (
-          <li>
-            <a href={item.href}>
-              <span>{item.number}</span>
-              <span>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <p class="home-index-location">GAFSA · TN</p>
-    </nav>
-
     <section class="home-hero" aria-labelledby="home-title">
       <div class="page-shell home-hero-inner">
         <div class="home-hero-copy">
-          <p class="home-eyebrow" data-reveal>{home.hero.eyebrow}</p>
           <h1 id="home-title" class="home-title">
             <span class="home-title-name">{siteConfig.name}</span>{" "}
             {home.hero.nameLine1}<br />
             <span class="home-outline-hover">{home.hero.nameLine2}</span>
           </h1>
-          <p class="home-hero-role" data-reveal>{home.hero.subtitle}</p>
-          <p class="home-hero-body" data-reveal>{home.hero.body}</p>
+          <p class="home-hero-role">{home.hero.subtitle}</p>
+          <p class="home-hero-body">{home.hero.body}</p>
 
           {githubChannel ? (
             <a
@@ -119,31 +96,26 @@ const indexItems = [
               href={githubChannel.href}
               target="_blank"
               rel="noreferrer"
-              data-reveal
               aria-label={`${home.contact.githubLabel}: ${githubChannel.value}`}
             >
               <svg class="home-github-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.1.97 2.02.72.1-.72.39-1.22.7-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.26 1.16-3.06-.12-.28-.5-1.45.11-3.02 0 0 .95-.31 3.1 1.17a10.76 10.76 0 0 1 5.64 0c2.15-1.48 3.1-1.17 3.1-1.17.61 1.57.23 2.74.11 3.02.72.8 1.16 1.82 1.16 3.06 0 4.35-2.65 5.31-5.17 5.59.4.35.76 1.04.76 2.1v3.12c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
               </svg>
               <span>{githubChannel.value}</span>
-              <span class="home-github-link-arrow" aria-hidden="true">↗</span>
             </a>
           ) : null}
 
-          <div class="home-hero-actions" data-reveal>
+          <div class="home-hero-actions">
             <a href="#projects" class="home-button home-button-primary">{home.hero.ctaPrimary}</a>
             <a href="#contact" class="home-button home-button-secondary">{home.hero.ctaSecondary}</a>
           </div>
 
-          <p class="home-location" data-reveal>
-            <span class="home-location-dot" aria-hidden="true"></span>
+          <p class="home-location">
             {home.hero.location}
           </p>
-
-          <p class="home-hero-signature" data-reveal>CD / {new Date().getFullYear()} · GAFSA, TN</p>
         </div>
 
-        <figure class="home-portrait" data-reveal="fade-right">
+        <figure class="home-portrait">
           <div class="home-portrait-frame">
             <img
               src={siteConfig.portraitImage}
@@ -154,29 +126,21 @@ const indexItems = [
               fetchpriority="high"
             />
           </div>
-          <figcaption>{home.hero.subtitle}</figcaption>
         </figure>
       </div>
 
-      <a href="#projects" class="home-scroll-cue" aria-label={isFr ? "Défiler vers les projets sélectionnés" : "Scroll to selected projects"}>
-        <span class="home-scroll-cue-mouse" aria-hidden="true">
-          <span class="home-scroll-cue-wheel"></span>
-        </span>
-        <span class="home-scroll-cue-label">{isFr ? "DÉFILER" : "SCROLL"}</span>
-      </a>
     </section>
 
     <section id="projects" class="home-section home-work-section" aria-labelledby="projects-title">
       <div class="page-shell">
-        <div class="home-section-intro" data-reveal>
+        <div class="home-section-intro">
           <div>
-            <SectionMarker icon="projects" label={home.projects.selectedLabel} reveal />
             <h2 id="projects-title" class="home-section-title">{home.projects.sectionTitle}</h2>
           </div>
           <p class="home-section-lede">{home.projects.intro}</p>
         </div>
 
-        <div class="selected-projects" data-reveal-stagger>
+        <div class="selected-projects">
           {
             selectedProjects.map((project, index) => {
               const copy = getProjectCopy(locale, project);
@@ -192,7 +156,6 @@ const indexItems = [
                   target="_blank"
                   rel="noreferrer"
                   class="selected-project group"
-                  data-reveal
                 >
                   <div class="selected-project-media">
                     <ResponsiveImage
@@ -208,8 +171,7 @@ const indexItems = [
 
                   <div class="selected-project-content">
                     <div class="selected-project-meta">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <span>{copy.category} · {project.year}</span>
+                      <span>{copy.category}, {project.year}</span>
                     </div>
                     <h3 class="selected-project-title">{project.title}</h3>
                     <p class="selected-project-contribution">{copy.contribution}</p>
@@ -218,7 +180,7 @@ const indexItems = [
                       <div class="selected-project-tags">
                         {copy.roles.slice(0, 3).map((role) => <span>{role}</span>)}
                       </div>
-                      <span class="selected-project-link">{home.projects.openProject} <span aria-hidden="true">↗</span></span>
+                      <span class="selected-project-link">{home.projects.openProject}</span>
                     </div>
                   </div>
                 </a>
@@ -227,11 +189,11 @@ const indexItems = [
           }
         </div>
 
-        <a href={sectionLink("/work")} class="home-text-link" data-reveal>
-          {home.projects.viewAll} <span aria-hidden="true">↗</span>
+        <a href={sectionLink("/work")} class="home-text-link">
+          {home.projects.viewAll}
         </a>
 
-        <div class="home-project-index" data-reveal>
+        <div class="home-project-index">
           <div class="home-project-index-intro">
             <div>
               <h3>{i.work.archiveTitle}</h3>
@@ -240,11 +202,10 @@ const indexItems = [
           </div>
 
           <div class="home-project-groups">
-            {projectGroups.map((group, groupIndex) => (
+            {projectGroups.map((group) => (
               <section class="home-project-group" aria-labelledby={`home-project-group-${group.key}`}>
                 <div class="home-project-group-heading">
                   <div>
-                    <span>{String(groupIndex + 1).padStart(2, "0")}</span>
                     <h4 id={`home-project-group-${group.key}`}>{i.work.groups[group.key]}</h4>
                   </div>
                   <span>{group.projects.length}</span>
@@ -256,7 +217,7 @@ const indexItems = [
                       <li>
                         <a href={project.externalLink} target="_blank" rel="noreferrer">
                           <span>{project.title}</span>
-                          <span>{copy.category} · {project.year} <span aria-hidden="true">↗</span></span>
+                          <span>{copy.category}, {project.year}</span>
                         </a>
                       </li>
                     );
@@ -271,8 +232,7 @@ const indexItems = [
 
     <section id="stack" class="home-section home-capabilities-section" aria-labelledby="capabilities-title">
       <div class="page-shell">
-        <div class="skills-section-heading" data-reveal>
-          <SectionMarker icon="skills" label={home.stack.marker} reveal />
+        <div class="skills-section-heading">
           <h2 id="capabilities-title" class="skills-section-title">
             <span>{home.stack.titleLine1}</span>
             <span class="skills-section-title-outline">{home.stack.titleLine2}</span>
@@ -280,38 +240,28 @@ const indexItems = [
           <p>{home.stack.intro}</p>
         </div>
 
-        <div class="skills-index" data-reveal-stagger>
+        <div class="skills-index">
           {
-            skillCategories.map((category, index) => (
-              <article class="skills-index-row" data-reveal>
+            skillCategories.map((category) => (
+              <article class="skills-index-row">
                 <div class="skills-index-meta">
-                  <span class="skills-index-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <h3>{home.stack.categoryLabels[category.id]}</h3>
                 </div>
                 <ul class="skills-index-list">
                   {category.items.map((skill) => (
-                    <li>
-                      <a
-                        href={skill.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        class="skills-index-link"
-                        aria-label={isFr ? `Visiter le site de ${skill.name}` : `Visit ${skill.name} website`}
-                      >
-                        <span class="skill-icon-frame" aria-hidden="true">
-                          <img
-                            src={skill.icon}
-                            alt=""
-                            class:list={["skill-icon", skill.invert && "skill-icon-invert"]}
-                            loading="lazy"
-                            width="26"
-                            height="26"
-                            decoding="async"
-                          />
-                        </span>
-                        <span class="skill-name" translate="no">{skill.name}</span>
-                        <span class="skill-arrow" aria-hidden="true">↗</span>
-                      </a>
+                    <li class:list={["skills-index-item", skill.core && "skills-index-item-core"]}>
+                      <span class="skill-icon-frame" aria-hidden="true">
+                        <img
+                          src={skill.icon}
+                          alt=""
+                          class:list={["skill-icon", skill.invert && "skill-icon-invert"]}
+                          loading="lazy"
+                          width="26"
+                          height="26"
+                          decoding="async"
+                        />
+                      </span>
+                      <span class="skill-name" translate="no">{skill.name}</span>
                     </li>
                   ))}
                 </ul>
@@ -324,27 +274,24 @@ const indexItems = [
 
     <section id="experiences" class="home-section home-experience-section" aria-labelledby="experience-title">
       <div class="page-shell">
-        <div class="home-section-intro" data-reveal>
+        <div class="home-section-intro">
           <div>
-            <SectionMarker icon="experience" label={i.experiences.eyebrow} reveal />
             <h2 id="experience-title" class="home-section-title">{i.experiences.h1Start} {i.experiences.h1Outline}</h2>
           </div>
           <p class="home-section-lede">{i.experiences.body}</p>
         </div>
 
-        <div class="experience-columns" data-reveal-stagger>
+        <div class="experience-columns">
           <section class="experience-track experience-panel" aria-labelledby="experience-track-title">
             <div class="experience-track-heading">
-              <span aria-hidden="true">//</span>
               <h3 id="experience-track-title">{i.experiences.experienceLabel}</h3>
             </div>
             <ol class="experience-list">
               {
-                i.experiences.workItems.map((item, index) => (
-                  <li class="experience-item" data-reveal>
+                i.experiences.workItems.map((item) => (
+                  <li class="experience-item">
                     <p class="experience-period">{item.period}</p>
                     <div class="experience-item-main">
-                      <span class="experience-item-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                       <div class="experience-item-content">
                         <h4>{item.title}</h4>
                         <p class="experience-place">{item.place}</p>
@@ -359,16 +306,14 @@ const indexItems = [
 
           <section class="experience-track experience-panel" aria-labelledby="education-track-title">
             <div class="experience-track-heading">
-              <span aria-hidden="true">//</span>
               <h3 id="education-track-title">{i.experiences.educationLabel}</h3>
             </div>
             <ol class="experience-list">
               {
-                i.experiences.educationItems.map((item, index) => (
-                  <li class="experience-item" data-reveal>
+                i.experiences.educationItems.map((item) => (
+                  <li class="experience-item">
                     <p class="experience-period">{item.period}</p>
                     <div class="experience-item-main">
-                      <span class="experience-item-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                       <div class="experience-item-content">
                         <h4>{item.title}</h4>
                         <p class="experience-place">{item.place}</p>
@@ -382,44 +327,38 @@ const indexItems = [
           </section>
         </div>
 
-        <div id="credentials" class="experience-credentials" data-reveal>
+        <div id="credentials" class="experience-credentials">
           <div class="experience-credentials-heading">
             <div>
-              <SectionMarker icon="credentials" label={i.experiences.credentialsEyebrow} />
               <h3>{i.experiences.credentialsTitle}</h3>
             </div>
             <p>{i.experiences.credentialsBody}</p>
           </div>
 
-          <div class="experience-credentials-grid" data-reveal-stagger>
-            {i.experiences.credentials.map((item, index) => (
+          <div class="experience-credentials-grid">
+            {i.experiences.credentials.map((item) => (
               <article
                 class:list={[
                   "experience-credential",
                   "experience-panel",
-                  item.badge && "experience-credential-achievement",
+                  item.href && "experience-credential-achievement",
                 ]}
-                data-reveal
               >
+                <div class="experience-credential-heading">
+                  <p class="experience-credential-label">{item.label}</p>
+                </div>
+                {item.badge ? <RisingTalentBadge label={item.badge} /> : null}
+                <p class="experience-credential-value">{item.value}</p>
                 {item.href ? (
                   <a
-                    class="experience-credential-card-link"
+                    class="experience-credential-proof"
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`${item.label}: ${item.value}`}
-                  ></a>
-                ) : null}
-                <div class="experience-credential-heading">
-                  <span class="experience-credential-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  <p class="experience-credential-label">{item.label}</p>
-                </div>
-                <p class="experience-credential-value">{item.value}</p>
-                {item.badge ? <RisingTalentBadge label={item.badge} /> : null}
-                {item.href ? (
-                  <span class="experience-credential-proof">
-                    {isFr ? "Vérifier sur Upwork" : "Verify on Upwork"} <span aria-hidden="true">↗</span>
-                  </span>
+                    aria-label={`${isFr ? "Vérifier sur Upwork" : "Verify on Upwork"}: ${item.badge ? item.badge + ", " : ""}${item.value}`}
+                  >
+                    {isFr ? "Vérifier sur Upwork" : "Verify on Upwork"}
+                  </a>
                 ) : null}
               </article>
             ))}
@@ -430,13 +369,8 @@ const indexItems = [
 
     <section id="contact" class="home-section home-contact-section" aria-labelledby="contact-title">
       <div class="page-shell">
-        <div class="home-contact-card home-contact-compact" data-reveal>
+        <div class="home-contact-card home-contact-compact">
           <div class="home-contact-copy">
-            <SectionMarker
-              icon="contact"
-              label={home.contact.sectionTitle}
-              class="home-contact-kicker"
-            />
             <h2 id="contact-title" class="home-contact-title">
               <span>{home.contact.titleLine1}</span>
               <span class="home-contact-title-outline">{home.contact.titleLine2}</span>
@@ -481,7 +415,6 @@ const indexItems = [
                     <span class="contact-channel-label">{label}</span>
                     <span class="contact-channel-value">
                       {value}
-                      {channel.label !== "Email" ? <span aria-hidden="true">↗</span> : null}
                     </span>
                   </a>
                 </li>

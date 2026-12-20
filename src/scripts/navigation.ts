@@ -18,66 +18,40 @@ function initNavigation() {
   const { signal } = controller;
   runController = controller;
 
-  if (btn && menu) {
-    let closeTimer: number | undefined;
+  const disclosure = btn?.closest("details");
+  if (btn && menu && disclosure) {
     const header = btn.closest("header");
-
-    const setOpen = (open: boolean) => {
-      if (closeTimer) window.clearTimeout(closeTimer);
-
-      btn.classList.toggle("active", open);
-      btn.setAttribute("aria-expanded", String(open));
-
-      if (open) {
-        menu.hidden = false;
-        menu.setAttribute("aria-hidden", "false");
-        menu.removeAttribute("inert");
-        requestAnimationFrame(() => menu.classList.add("open"));
-        return;
-      }
-
-      menu.classList.remove("open");
-      menu.setAttribute("aria-hidden", "true");
-      menu.setAttribute("inert", "");
-
+    const closeMenu = () => {
       if (menu.contains(document.activeElement)) {
-        btn.focus();
+        if (btn.getClientRects().length) btn.focus();
+        else header?.querySelector<HTMLAnchorElement>(".site-header-nav > a")?.focus();
       }
-
-      closeTimer = window.setTimeout(() => {
-        if (!menu.classList.contains("open")) menu.hidden = true;
-      }, 240);
+      disclosure.open = false;
     };
 
-    btn.addEventListener("click", () => {
-      setOpen(btn.getAttribute("aria-expanded") !== "true");
-    }, { signal });
-
     menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setOpen(false), { signal });
+      link.addEventListener("click", closeMenu, { signal });
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
+      if (event.key === "Escape" && disclosure.open) {
+        closeMenu();
+        btn.focus();
       }
     }, { signal });
 
     document.addEventListener("click", (event) => {
-      const target = event.target;
-      if (
-        btn.getAttribute("aria-expanded") === "true" &&
-        target instanceof Node &&
-        header &&
-        !header.contains(target)
-      ) {
-        setOpen(false);
+      if (disclosure.open && event.target instanceof Node && !disclosure.contains(event.target)) {
+        closeMenu();
       }
     }, { signal });
 
+    window.addEventListener("resize", () => {
+      if (!btn.getClientRects().length && disclosure.open) closeMenu();
+    }, { signal });
+
     signal.addEventListener("abort", () => {
-      if (closeTimer) window.clearTimeout(closeTimer);
-      setOpen(false);
+      disclosure.open = false;
     }, { once: true });
   }
 
@@ -172,11 +146,13 @@ function initNavigation() {
   const path = window.location.pathname;
   if (path.includes("/work")) {
     moveIndicatorTo("projects");
+    window.addEventListener("resize", () => moveIndicatorTo("projects"), { signal });
     return;
   }
 
   if (path.includes("/contact")) {
     moveIndicatorTo("contact");
+    window.addEventListener("resize", () => moveIndicatorTo("contact"), { signal });
     return;
   }
 

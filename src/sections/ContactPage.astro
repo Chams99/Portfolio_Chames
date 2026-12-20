@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import SectionMarker from "@/astro/SectionMarker.astro";
 import { contactChannels, isExternalHref, siteConfig } from "@/data/site";
 import { t, type Locale } from "@/i18n/index";
 
@@ -21,18 +20,16 @@ const description = isFr
 <BaseLayout title={title} description={description} locale={locale}>
   <main class="contact-page">
     <section class="contact-hero page-shell" aria-labelledby="contact-page-title">
-      <SectionMarker icon="contact" label={i.contact.eyebrow} reveal />
-      <h1 id="contact-page-title" class="contact-page-title" data-reveal>
+      <h1 id="contact-page-title" class="contact-page-title">
         {i.contact.h1Start} {i.contact.h1Outline} {i.contact.h1End}
       </h1>
-      <p class="contact-page-lede" data-reveal>{i.contact.body}</p>
+      <p class="contact-page-lede">{i.contact.body}</p>
     </section>
 
     <section class="contact-content-section">
       <div class="page-shell contact-layout">
         <div class="contact-form-column">
-          <div class="contact-section-heading" data-reveal>
-            <p class="home-section-kicker">{i.contact.formTitle}</p>
+          <div class="contact-section-heading">
             <h2>{i.contact.formTitle}</h2>
             <p>{i.contact.formBody}</p>
           </div>
@@ -43,7 +40,6 @@ const description = isFr
             method="post"
             enctype="application/x-www-form-urlencoded"
             class="contact-form"
-            data-reveal
             data-success={i.contact.successMessage}
             data-error={i.contact.errorMessage}
             data-required={i.contact.validationRequired}
@@ -135,15 +131,13 @@ const description = isFr
         </div>
 
         <aside class="contact-aside" aria-label={isFr ? "Autres moyens de contact" : "Other ways to connect"}>
-          <div class="contact-aside-block" data-reveal>
-            <p class="home-section-kicker">{i.contact.primaryContact}</p>
+          <div class="contact-aside-block">
             <h2>{i.contact.bestFitTitle}</h2>
             <p>{i.contact.bestFitBody}</p>
             <a href={`mailto:${siteConfig.email}`} class="contact-email-link">{siteConfig.email}</a>
           </div>
 
-          <div class="contact-aside-block" data-reveal>
-            <p class="home-section-kicker">{isFr ? "Liens" : "Elsewhere"}</p>
+          <div class="contact-aside-block">
             <div class="contact-social-list">
               {contactChannels.filter((channel) => channel.label !== "Email").map((channel) => (
                 <a
@@ -152,7 +146,6 @@ const description = isFr
                   rel={isExternalHref(channel.href) ? "noreferrer" : undefined}
                 >
                   <span>{channel.label}</span>
-                  <span aria-hidden="true">↗</span>
                 </a>
               ))}
             </div>
