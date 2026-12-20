@@ -13,6 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const i = t(locale);
 const isFr = locale === "fr";
+const targetLocale = isFr ? "en" : "fr";
 
 const title = isFr ? "Projets numériques" : "Web and Software Projects";
 const description = isFr
@@ -50,9 +51,20 @@ const archiveGroups = [
       <div class="work-page-meta">
         <span>{visibleProjects.length} {i.work.projectsLabel}</span>
       </div>
-      <a class="work-page-back" href={localizedPath("/", locale)}>
-        {i.work.backToPortfolio}
-      </a>
+      <div class="work-page-actions">
+        <a class="work-page-back" href={localizedPath("/", locale)}>
+          {i.work.backToPortfolio}
+        </a>
+        <a
+          class="work-page-language"
+          href={localizedPath("/work", targetLocale)}
+          hreflang={targetLocale}
+          lang={targetLocale}
+          aria-label={isFr ? "View projects in English" : "Voir les projets en français"}
+        >
+          {targetLocale.toUpperCase()}
+        </a>
+      </div>
     </section>
 
     <section class="work-featured-section" aria-labelledby="work-featured-title">
