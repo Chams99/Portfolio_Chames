@@ -9,6 +9,11 @@ const dataFile = path.join(root, "src", "data", "generatedImages.ts");
 const avatarSource = "public/images/avatar.webp";
 
 const projectSources = {
+  "urlx": {
+    hero: "public/images/projects/urlx-preview.jpg",
+    gallery: [],
+    preserveAspect: true,
+  },
   "lumina-it": {
     hero: "public/images/projects/lumina-it-full.png",
     gallery: [
@@ -224,7 +229,7 @@ async function main() {
     const slugDir = slug;
     const card = await generateVariant(config.hero, `${slugDir}/card.webp`, {
       width: 820,
-      height: 512,
+      height: config.preserveAspect ? undefined : 512,
       fit: "cover",
       position: "top",
       quality: 68,
@@ -240,10 +245,13 @@ async function main() {
       gallery.push(await generateVariant(source, file, { width, quality }));
     }
 
-    projectImages[slug] = { card, hero, gallery };
+    const previewSmall = config.preserveAspect
+      ? await generateVariant(config.hero, `${slugDir}/preview-small.webp`, { width: 480, quality: 68 })
+      : undefined;
+    projectImages[slug] = { card, hero, gallery, previewSmall };
   }
 
-  const output = `export type GeneratedImage = {\n  src: string;\n  width: number;\n  height: number;\n};\n\nexport type GeneratedProjectImages = {\n  card: GeneratedImage;\n  hero: GeneratedImage;\n  gallery: GeneratedImage[];\n};\n\nexport const portraitImage: GeneratedImage = ${JSON.stringify(portrait, null, 2)};\nexport const avatarImage: GeneratedImage = { ...portraitImage, src: "/generated-images/avatar.webp" };\n\nexport const projectImages: Record<string, GeneratedProjectImages> = ${JSON.stringify(projectImages, null, 2)};\n\nexport function getProjectImages(slug: string) {\n  return projectImages[slug];\n}\n`;
+  const output = `export type GeneratedImage = {\n  src: string;\n  width: number;\n  height: number;\n};\n\nexport type GeneratedProjectImages = {\n  card: GeneratedImage;\n  previewSmall?: GeneratedImage;\n  hero: GeneratedImage;\n  gallery: GeneratedImage[];\n};\n\nexport const portraitImage: GeneratedImage = ${JSON.stringify(portrait, null, 2)};\nexport const avatarImage: GeneratedImage = { ...portraitImage, src: "/generated-images/avatar.webp" };\n\nexport const projectImages: Record<string, GeneratedProjectImages> = ${JSON.stringify(projectImages, null, 2)};\n\nexport function getProjectImages(slug: string) {\n  return projectImages[slug];\n}\n`;
 
   await fs.promises.writeFile(dataFile, output);
 }

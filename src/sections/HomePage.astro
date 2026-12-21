@@ -390,7 +390,6 @@ const sectionLink = (path: string) => localizedPath(path, locale);
                     class="contact-channel-card"
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
-                    aria-label={`${label}: ${value}`}
                   >
                     <span class:list={["contact-channel-icon", channel.label === "Upwork" && "contact-channel-icon-upwork"]} aria-hidden="true">
                       {channel.label === "Email" ? (

@@ -16,7 +16,9 @@ const { project, locale, priority = false, featured = false, openLabel } = Astro
 const copy = getProjectCopy(locale, project);
 const media = getProjectImages(project.slug);
 const previewImage = media?.card ?? project.heroImage;
-const srcset = media ? `${media.card.src} ${media.card.width}w` : undefined;
+const srcset = media?.previewSmall
+  ? `${media.previewSmall.src} ${media.previewSmall.width}w, ${media.card.src} ${media.card.width}w, ${media.hero.src} ${media.hero.width}w`
+  : media ? `${media.card.src} ${media.card.width}w` : undefined;
 const projectHref = project.externalLink!;
 const isExternal = projectHref.startsWith("http");
 const isUrlx = project.slug === "urlx";
@@ -37,10 +39,8 @@ const isUrlx = project.slug === "urlx";
       class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : "auto"}
-      sizes="(min-width: 900px) 22rem, 100vw"
+      sizes={`(min-width: 768px) ${featured ? "22rem" : "16rem"}, calc(100vw - 2.5rem)`}
       srcset={srcset}
-      width={isUrlx ? 1905 : undefined}
-      height={isUrlx ? 938 : undefined}
     />
   </div>
 

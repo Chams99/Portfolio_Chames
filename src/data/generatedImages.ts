@@ -6,6 +6,7 @@ export type GeneratedImage = {
 
 export type GeneratedProjectImages = {
   card: GeneratedImage;
+  previewSmall?: GeneratedImage;
   hero: GeneratedImage;
   gallery: GeneratedImage[];
 };
@@ -18,6 +19,24 @@ export const portraitImage: GeneratedImage = {
 export const avatarImage: GeneratedImage = { ...portraitImage, src: "/generated-images/avatar.webp" };
 
 export const projectImages: Record<string, GeneratedProjectImages> = {
+  "urlx": {
+    "card": {
+      "src": "/generated-images/urlx/card.webp",
+      "width": 820,
+      "height": 404
+    },
+    "hero": {
+      "src": "/generated-images/urlx/hero.webp",
+      "width": 1440,
+      "height": 709
+    },
+    "gallery": [],
+    "previewSmall": {
+      "src": "/generated-images/urlx/preview-small.webp",
+      "width": 480,
+      "height": 236
+    }
+  },
   "lumina-it": {
     "card": {
       "src": "/generated-images/lumina-it/card.webp",
